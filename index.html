@@ -1,0 +1,126 @@
+<html>
+    <head>
+        <title>Jimmy's Diner</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="index.css">
+        <!-- Google Font - "Inter" -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+        <!-- Font Awesome Icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    </head>
+    
+    <body>
+        <div class="promo-bar" id="promo-bar"></div>
+        <div class="elements-container">
+            
+            <header>
+                <div class="header-text-container">
+                    <h1>Jimmy's Diner</h1>
+                    <p>The best burgers and pizzas in town.</p>
+                </div>
+                <button class="view-cart-btn" id="view-cart-btn">
+                    <i class="fa-solid fa-cart-shopping" 
+                        aria-label="shopping cart icon"></i>View Cart
+                </button>
+            </header>
+            
+            <main>
+                <section id="menu-items-section"></section>
+                <section id="cart-section" class="hidden"></section>
+                    
+                <section id="payment-modal">
+                    <div class="payment-modal-container hidden" 
+                        id="payment-modal-container">
+                        <form class="payment-modal-form" role="form" novalidate>
+                            <h2>Enter fictional card details</h2>
+                            <p>Make up any 16 digit number to try out this demo app</p>
+                            <input class="cc-details" id="input-name" type="text" 
+                                aria-label="Enter your name" name="input-name"
+                                aria-required="true" inputmode="text" maxlength="70" 
+                                pattern="^[A-Za-zÀ-ÿ'. \-]+$" placeholder="Enter your name"
+                                autocomplete="off" required>
+                            <input class="cc-details" id="input-card-number" type="text" 
+                                aria-label="Enter card number" name="input-card-number"
+                                aria-required="true" inputmode="numeric" maxlength="19"
+                                pattern="^\d{4}(-\d{4}){3}$" placeholder="Enter card number" 
+                                autocomplete="off" required>
+                            <input class="cc-details" id="input-cvv" type="text" 
+                                aria-label="Enter CVV" name="input-cvv"
+                                aria-required="true" inputmode="numeric" maxlength="3"
+                                pattern="^\d{3}$" placeholder="Enter CVV" 
+                                autocomplete="off" required>
+                            <button class="cta-btn" id="pay-btn" type="submit">
+                                <span id="pay-btn-text"></span>
+                            </button>
+                        </form>
+                        <div class="policy-and-card-icons-container">
+                            <small>We adhere to the highest standards of only accepting <span>unreal</span> credit cards or Monopoly Dollars.</small>
+                            <i class="fa-brands fa-cc-visa" aria-hidden="true"></i>
+                            <i class="fa-brands fa-cc-mastercard" aria-hidden="true"></i>
+                            <i class="fa-brands fa-cc-discover" aria-hidden="true"></i>
+                            <i class="fa-brands fa-cc-paypal" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                </section>
+                    
+                <section id="thank-you-section" class="hidden">
+                    <i class="fa-solid fa-house"></i>
+                    <h2 class="thank-you-msg"></h2>
+                    <div class="order-summary">
+                        <div class="order-summary-flex-container"></div>
+                        <p id="total-summary"></p>
+                        <div class="order-summary-divider-line"></div>
+                    </div>
+                    <div class="feedback-container">
+                        <div class="rating-container">
+                            <h2 class="rating-prompt">
+                                Would you kindly take a moment to rate 
+                                your experience?
+                            </h2>
+                            <div class="rating-stars-container">
+                                <i class="fa-solid fa-star" id="star-1" data-star-index="1"
+                                    aria-label="1-star feedback"></i>
+                                <i class="fa-solid fa-star" id="star-2" data-star-index="2"
+                                    aria-label="2-star feedback"></i>
+                                <i class="fa-solid fa-star" id="star-3" data-star-index="3"
+                                    aria-label="3-star feedback"></i>
+                                <i class="fa-solid fa-star" id="star-4" data-star-index="4"
+                                    aria-label="4-star feedback"></i>
+                                <i class="fa-solid fa-star" id="star-5" data-star-index="5"
+                                    aria-label="5-star feedback"></i>
+                            </div>
+                            <div class="rating-confirmation-container hidden">
+                                <small id="rating-confirmation-text"></small>
+                                <div class="rating-confirmation-btns">
+                                    <button class="rating-btn" id="confirm-rating-btn">
+                                        confirm</button>
+                                    <button class="rating-btn" id="change-rating-btn">
+                                        change</button>
+                                </div>
+                            </div>     
+                        </div>
+                        <div class="feedback-replies-container hidden">
+                            <i class="fa-solid fa-angle-left"></i>
+                            <form class="feedback-reply"></form>
+                        </div>
+                    </div>
+                </section> 
+            </main>
+        </div>
+        <button class="scroll-to-menu-btn" id="scroll-to-menu-btn">
+            <i class="fa-solid fa-angle-up" aria-label="arrow pointing up icon">
+            </i>Menu
+        </button>
+        
+        <footer>
+            <div class="footer-divider-line"></div>
+            <p>Coded by <a href="https://www.linkedin.com/in/filip-herbst" target="_blank">
+            Filip Herbst</a> | 
+            Solo Project for <a href="https://v2.scrimba.com" target="_blank">Scrimba</a></p>
+        </footer>
+        
+	    <script src="index.js" type="module"></script>
+    </body>
+</html>

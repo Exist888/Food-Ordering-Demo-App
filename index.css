@@ -1,0 +1,641 @@
+.utility-class {
+    border: 1px dotted lightblue;
+}
+
+@font-face {
+    src: url("./fonts/smythe.ttf");
+    font-family: Smythe;
+}
+
+/* Page Layout & Typography*/
+body {
+    font-family: Smythe, serif;
+    letter-spacing: 1px; /* NOTE: customize letter spacing */
+    background-color: #f5f5f5;
+    margin: 0;
+    padding-bottom: 60px;
+}
+
+.elements-container {
+    background-color: #fff;
+    max-width: 600px;
+    margin: 70px auto;
+    border-radius: 5px;
+}
+
+header, main {
+    padding: 40px;
+}
+
+/* General Typography */
+h1 {
+    font-weight: 400;
+    font-size: 39px;
+    margin: 0;
+}
+
+h2, h3 {
+    font-weight: 500;
+    font-size: 28px;
+}
+
+header p {
+    font-size: 22px;
+    margin: 7px 0 20px 0;
+}
+
+span {
+    font-weight: 700;
+}
+
+/* Shared Styles Among Sections & Elements */
+.hidden {
+    display: none;
+}
+
+.no-margin {
+    margin: 0;
+}
+
+button, label, .radio-btn {
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.mini {
+    font-size: 12px;
+    font-family: Verdana, sans-serif;
+    color: #bbbbbb;
+}
+
+.shopping-cart-rows {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    margin: 5px 0;
+}
+
+.pricing-row {
+    margin: 0 0 0 auto;
+}
+
+.prices {
+    font-size: 20px;
+}
+
+/* Promo Bar*/
+.promo-bar {
+    font-family: "Inter", sans-serif;
+    letter-spacing: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #dbdbdb;
+    background: linear-gradient(to right, #003f9e, #9900b8);
+    background-size: cover;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.promo-bar p {
+    max-width: 60%;
+    margin: 0;
+}
+
+.close-promo-bar {
+    font-family: "Inter", sans-serif;
+    font-weight: 500;
+    opacity: 0.7;
+    color: #fff;
+    border: none;
+    background-color: transparent;
+    position: absolute;
+    right: 10px;
+}
+
+.close-promo-bar:hover, 
+.close-promo-bar:focus {
+    opacity: 0.8;
+}
+
+/* Header Section */
+header {
+    background-image: url(./images/burger-background.png);
+    background-size: cover;
+    color: #fff;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap-reverse;
+    border-radius: 5px 5px 0 0;
+}
+
+.view-cart-btn {
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 1px 1px black;
+    margin-left: auto;
+    align-self: start;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 3px;
+    border: 1px solid #a1a1a1;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+}
+
+#view-cart-btn:hover,
+#view-cart-btn:focus {
+    box-shadow: 3px 3px 0 #5bffc8;
+}
+
+.fa-cart-shopping {
+    margin-right: 8px;
+}
+
+/* Menu Items Section */
+.menu-items-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 50px 0 40px 0;
+    position: relative;
+}
+
+.menu-item-graphic {
+    width: 85px;
+    height: 85px;
+}
+
+.menu-item-name {
+    margin: 0 0 5px 0;
+}
+
+.menu-item-ingredients {
+    margin: 0 0 18px 0;
+    font-size: 16px;
+    color: #8b8b8b;
+}
+
+.menu-item-price {
+    margin-top: 14px;
+}
+
+.add-to-cart-round-btn {
+    font-family: "Inter", sans-serif;
+    font-size: 32px !important; /* NOTE: override conflicting styles */
+    font-weight: 200;
+    background-color: #fff;
+    margin-left: auto;
+    padding-bottom: 5px;
+    align-self: start; /* NOTE: replace default stretch behavior of button */
+    height: 50px;
+    width: 50px;
+    border: 1.5px solid #dedede;
+    border-radius: 50%;
+}
+
+.add-to-cart-round-btn:hover, 
+.add-to-cart-round-btn:focus {
+    background-color: #f7f7f7;
+}
+
+.plus-one-icon {
+    z-index: 11;
+    top: 40px;
+    right: 90px;
+    margin-left: auto;
+    position: absolute;
+    height: 50px;
+    display: none;
+    transform: translate(-40%, 30%) scale(2.5);
+    animation: cartAnimation 0.75s forwards;
+}
+
+@keyframes cartAnimation {
+    0% {
+        transform: translate(0, 0) scale(1); 
+    }
+    75% {
+        transform: translate(-40%, 30%) scale(2.5);
+    }
+    100% {
+        transform: translate(0, 0) scale(0);
+    }
+}
+
+.menu-divider-line {
+    height: 1px;
+    background-color: #ebebeb;
+}
+
+/* Cart Section */
+.cart-section-title {
+    text-align: center;
+    margin: 100px 0 50px 0;
+}
+
+.remove-item-btn {
+    background-color: transparent;
+    border: none;
+}
+
+.remove-item-btn:hover,
+.remove-item-btn:focus {
+    opacity: 0.7;
+}
+
+.cart-divider-line {
+    height: 2px;
+    background-color: #393333;
+    margin: 30px 0 25px 0;
+}
+
+/* Select Tip - Sub-Section Within Cart Section */
+.tip-prompt,
+.radio-btns-container {
+    font-family: Verdana, sans-serif;
+    color: #0c7d59;
+    background-color: #ecfdf5;
+}
+
+.tip-prompt {
+    margin-top: 65px;
+    border-radius: 3px 3px 0 0;
+    padding: 10px 25px 10px 25px;
+}
+
+.tip-prompt h2 {
+    font-size: 15px;
+    letter-spacing: 0.3;
+}
+
+.radio-btns-container {
+    border-radius: 0 0 3px 3px;
+    padding: 10px 25px 55px 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: start;
+    position: relative;
+}
+
+.radio-btns-container label {
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+.radio-btns-container p {
+    font-size: 12px;
+    margin: 7px 0;
+}
+
+.radio-btn {
+    margin: 7px auto 0 0;
+    accent-color: #11a775;
+    transform: scale(1.6);
+}
+
+.radio-btn:hover,
+.radio-btn:focus {
+    transform: scale(1.7);
+}
+
+.deselect-btn {
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    border: 1px solid #10a274;
+    border-radius: 3px;
+    color: #10a274;
+    background-color: #ecfdf5;
+    opacity: 0.5;
+    padding: 3px 6px;
+}
+
+.deselect-btn:hover,
+.deselect-btn:focus {
+    opacity: 0.3;
+}
+
+.cta-btn {
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    color: #fff;
+    background-color: #16db99;
+    border: none;
+    border-radius: 3px;
+    width: 100%;
+    padding: 18px;
+    margin: 45px 0 15px 0;
+    transition: transform 0.2s;
+}
+
+.cta-btn:hover,
+.cta-btn:focus {
+    background-color: #13be85;
+}
+
+.cta-btn:active {
+    transform: scale(0.98);
+}
+
+/* Scroll To Menu Button */
+.scroll-to-menu-btn {
+    font-family: Verdana, sans-serif;
+    font-size: 14px;
+    color: #16db99;
+    padding: 6px 12px;
+    background-color: #fff;
+    border: 2px solid #16db99;
+    border-radius: 3px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 100;
+}
+
+.scroll-to-menu-btn:hover,
+.scroll-to-menu-btn:focus {
+    box-shadow: 2px 2px 3px #cfcfcf;
+}
+
+.fa-angle-up {
+    font-size: 18px;
+}
+
+/* Footer */
+.footer-divider-line {
+    background-color: #000;
+    opacity: .1;
+    height: 2px;
+    margin: 240px 0 40px 0;
+}
+
+footer {
+    font-family: Verdana, sans-serif;
+    font-size: 15px;
+    text-align: center;
+    color: #3c404d;
+}
+
+footer a {
+    color: #0049b8;
+    cursor: pointer;
+}
+
+footer a:hover, 
+footer a:focus {
+    color: #005ce6;
+}
+
+/* Payment Modal */
+.payment-modal-container {
+    font-family: Verdana, sans-serif;
+    letter-spacing: 0;
+    background-color: #fff;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    max-width: 360px;
+    max-height: 500px;
+    padding: 30px;
+    border-radius: 3px;
+    box-shadow: 0 0 400px #333333;
+    z-index: 100;
+}
+
+.payment-modal-container h2 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.payment-modal-container p {
+    font-size: 18;
+    margin-bottom: 25px;
+}
+
+.cc-details {
+    font-family: Verdana, sans-serif;
+    box-sizing: border-box; /* ATTN - fixes sizing issue when padding added to input */
+    color: #757575;
+    width: 100%;
+    padding: 15px;
+    margin: 4px 0;
+    border: 1px solid #757575;
+    border-radius: 3px;
+}
+
+#pay-btn {
+    margin: 25px 0 45px 0;
+}
+
+.policy-and-card-icons-container {
+    padding: 0 5px;
+}
+
+small {
+    display: block;
+    margin-bottom: 10px;
+    color: #757575;
+}
+
+.fa-brands {
+    font-size: 25px;
+    color: #bbbbbb;
+}
+
+/* Thank You & Feedback Section */
+.fa-house,
+.fa-angle-left {
+    color: #919191;
+    font-size: 16px;
+    margin: 0;
+    position: fixed;
+    top: 10px;
+    transition: transform 0.2s;
+}
+
+.fa-house {
+    left: 20px;
+}
+
+.fa-house:hover, 
+.fa-house:active,
+.fa-angle-left:hover,
+.fa-angle-left:focus {
+    transform: scale(1.2);
+}
+
+.thank-you-msg {
+    margin: 65px 0 10px 0;
+    font-size: 32px;
+    color: #065f46;
+    text-align: center;
+    background-color: #ecfdf5;
+    border-radius: 3px;
+    padding: 32px 12px;
+}
+
+.order-summary {
+    font-family: Verdana, sans-serif;
+    color: #919191;
+    padding: 0 8px 0 8px;
+}
+
+.order-summary-flex-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.order-summary p {
+    margin: 10px 0;
+}
+
+.order-summary-divider-line {
+    background-color: #000;
+    opacity: 0.1;
+    height: 2px;
+}
+
+#total-summary {
+    text-align: center;
+}
+
+#thank-you-for-tip {
+    margin: 5px 0 25px 0;
+    color: #919191;
+}
+
+.feedback-container {
+    margin-top: 85px;
+    font-family: Verdana, sans-serif;
+    color: #757575;
+    padding: 0 50px;
+}
+
+.rating-prompt {
+    letter-spacing: 1;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.fa-star {
+    font-size: 45px;
+    margin-bottom: 20px;
+    border-radius: 3px;
+    transition: transform 0.2s;
+}
+
+.fa-star:hover,
+.fa-star:focus {
+    transform: scale(1.2);
+}
+
+.fa-star:active {
+    transform: scale(0.92);
+}
+
+#rating-confirmation-text,
+#rating-change-text {
+    line-height: 1.4;
+    margin: 12px 0 15px 0;
+    font-size: 16px;
+}
+
+#rating-confirmation-text-bold,
+#rating-change-text-bold {
+    color: #1c1c1c;
+}
+
+.rating-btn {
+    font-family: Verdana, sans-serif;
+    padding: 5px 12px;
+    border-radius: 3px;
+    border: none;
+    color: #1c1c1c;
+}
+
+#confirm-rating-btn {
+    background-color: #90fee2;
+}
+
+#confirm-rating-btn:hover,
+#confirm-rating-btn:focus {
+    background-color: #1c1c1c;
+    color: #90fee2;
+}
+
+#change-rating-btn {
+    background-color: #f7fe90;
+}
+
+#change-rating-btn:hover,
+#change-rating-btn:focus {
+    background-color: #1c1c1c;
+    color: #f7fe90;
+}
+
+.feedback-replies-container {
+    margin-top: 60px;
+}
+
+.fa-angle-left {
+    left: 53px;
+}
+
+textarea {
+    font-family: Verdana, sans-serif;
+    width: 100%;
+    height: 80px;
+    margin: 10px 0 0 0;
+    padding: 12px;
+    box-sizing: border-box; /* NOTE: fixes issue when padding throws off width of textarea */
+    border: 2px solid #919191;
+    border-radius: 3px;
+    resize: none;
+    color: #757575;
+}
+
+#submit-written-feedback-btn {
+    margin-top: 15px;
+}
+
+.textarea-reply {
+    font-weight: bold;
+    font-size: 14px;
+    color: #000;
+    margin-top: 20px;
+}
+
+.written-feedback-display {
+    font-size: 12px;
+    color: #416395;
+    background-color: #dbe9ff;
+    margin-top: 35px;
+    padding: 15px 25px;
+    border-radius: 3px;
+    white-space: pre-line; /* must have for \n to work as line break in textContent */
+}
