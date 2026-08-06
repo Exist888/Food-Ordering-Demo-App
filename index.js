@@ -680,8 +680,3 @@ function init() {
 }
 
 init();
-
-// console.log("Menu Array:", menuArray);
-// console.log("Tip Options:", tipOptionsArray);
-// console.log("Cart Array", cartArray);
-// console.log("Calculations Obj", calculationsObj);
